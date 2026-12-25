@@ -1,6 +1,6 @@
 # brianpcoffey.com
 
-One page that says who Brian Coffey is and leads to his two other sites: [apps](https://apps.brianpcoffey.com) and [maps](https://gis.brianpcoffey.com). Plain files: no server code, no packages, no cookies, nothing loaded from elsewhere.
+One page that says who Brian Coffey is and leads to two more sites: [apps](https://apps.brianpcoffey.com) and [maps](https://gis.brianpcoffey.com). Plain files: no server code, no packages, no cookies, nothing loaded from elsewhere.
 
 ```bash
 python3 build.py --serve
