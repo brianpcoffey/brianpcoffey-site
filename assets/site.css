@@ -1,0 +1,246 @@
+/* The look of brianpcoffey.com. Colors, springs and glass are the ones of apps.brianpcoffey.com, so the sites are one family. */
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#F3F4F6, #0B0C0E);
+  --card: light-dark(#FFFFFF, #1A1C1F);
+  --text: light-dark(#14171A, #F3F4F6);
+  --text-2: light-dark(#5B6168, #A4AAB2);
+  --line: light-dark(rgb(20 23 26 / .12), rgb(255 255 255 / .14));
+  --fill: light-dark(#2A2E33, #F3F4F6);
+  --on-fill: light-dark(#FFFFFF, #14171A);
+  --glass: light-dark(rgb(255 255 255 / .64), rgb(36 38 42 / .68));
+  --shine: light-dark(rgb(255 255 255 / .95), rgb(255 255 255 / .34));
+  /* Springs like the ones iOS uses, as curves. They go with about .6s, .5s and .8s. */
+  --smooth: linear(0, .028, .095, .183, .279, .376, .467, .551, .625, .691, .747, .794, .834, .867, .894, .917, .934, .949, .96, .969, .977, .982, .987, .99, .993, .995, .996, .997, 1);
+  --snappy: linear(0, .036, .124, .238, .362, .482, .592, .689, .771, .837, .89, .931, .961, .982, .997, 1.006, 1.012, 1.014, 1.015, 1.015, 1.013, 1.011, 1.01, 1.008, 1.006, 1.005, 1.003, 1.002, 1);
+  --bouncy: linear(0, .054, .182, .344, .512, .666, .797, .9, .974, 1.024, 1.053, 1.066, 1.068, 1.062, 1.052, 1.041, 1.029, 1.019, 1.011, 1.005, 1, .998, .996, .995, .995, .996, .997, .997, 1);
+  --gap: clamp(14px, 2.2vw, 28px);
+  --side: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left), env(safe-area-inset-right));
+  font: 106.25%/1.5 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+[data-theme=light] { color-scheme: light; }
+[data-theme=dark] { color-scheme: dark; }
+/* iPhone and iPad: follow the text size chosen in Settings. */
+@supports (-webkit-touch-callout: none) { :root { font: -apple-system-body; line-height: 1.5; } }
+
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--page); }
+body { min-height: 100svh; display: flex; flex-direction: column; background: var(--page); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; }
+ul { list-style: none; padding: 0; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+main:focus { outline: none; }
+[id] { scroll-margin-top: calc(env(safe-area-inset-top) + 96px); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 10px 18px; border-radius: 99px; background: var(--text); color: var(--page); transform: translateY(-80px); }
+.skip:focus { transform: none; }
+.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+main { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto; padding: calc(env(safe-area-inset-top) + 84px) var(--side) 72px; flex: 1; }
+
+/* ---- Liquid Glass: only for floating controls ---- */
+
+.glass {
+  position: relative; border-radius: 99px; background: var(--glass); color: var(--text);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: 0 0 0 .5px rgb(0 0 0 / .08), 0 1px 3px rgb(0 0 0 / .06), 0 8px 26px rgb(0 0 0 / .12);
+  transition: scale .5s var(--bouncy);
+}
+/* The bright rim. It turns with the pointer. */
+.glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.25px; pointer-events: none;
+  background: conic-gradient(from var(--light, 315deg), var(--shine), transparent 22%, transparent 34%, var(--shine) 50%, transparent 66%, transparent 78%, var(--shine));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .glass { background: var(--card); box-shadow: 0 0 0 1.5px var(--text); } :root { --text-2: var(--text); --line: var(--text); } }
+
+.bar { position: fixed; z-index: 10; inset: 0 0 auto; height: calc(env(safe-area-inset-top) + 76px); padding: calc(env(safe-area-inset-top) + 14px) var(--side) 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.bar::before { content: ""; position: absolute; inset: 0 0 -10px; z-index: -1; background: linear-gradient(color-mix(in srgb, var(--page) 92%, transparent), color-mix(in srgb, var(--page) 66%, transparent) 65%, transparent); pointer-events: none; }
+.back { display: flex; align-items: center; gap: 4px; height: 46px; padding: 0 18px 0 11px; text-decoration: none; font-weight: 500; }
+.bar-title { position: absolute; left: 50%; translate: -50% 8px; font-weight: 600; opacity: 0; white-space: nowrap; pointer-events: none; transition: opacity .25s, translate .5s var(--smooth); }
+.js .scrolled .bar-title { opacity: 1; translate: -50% 0; }
+.theme { display: none; margin-left: auto; }
+.js .theme { display: block; }
+
+/* A segmented control made of radio buttons, so arrow keys work. */
+.segmented { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 0; padding: 4px; border-radius: 99px; min-width: 0; --at: 0; }
+.segmented::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 99px; background: light-dark(#FFFFFF, rgb(255 255 255 / .2)); box-shadow: 0 1px 5px rgb(0 0 0 / .14); transform: translateX(calc(100% * var(--at))); transition: transform .52s var(--snappy); }
+.segmented:has(label:nth-of-type(2) :checked) { --at: 1; }
+.segmented:has(label:nth-of-type(3) :checked) { --at: 2; }
+.segmented label { position: relative; display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 4px; border-radius: 99px; cursor: pointer; }
+.segmented input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.segmented label:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 1px; }
+.theme .i { width: 20px; height: 20px; }
+
+/* ---- Home ---- */
+
+.large-title { padding: 6px 0 clamp(28px, 4.500vh, 44px); text-align: center; }
+.large-title h1 { font-size: clamp(2.9rem, 1.6rem + 6vw, 6rem); font-weight: 750; letter-spacing: -.045em; line-height: 1.04; }
+.large-title p { color: var(--text-2); font-size: clamp(1.2rem, 1.05rem + .8vw, 1.65rem); margin-top: 10px; }
+
+.doors { display: grid; gap: var(--gap); }
+.doors > li { container-type: inline-size; }
+@media (min-width: 760px) { .doors { grid-template-columns: 1fr 1fr; } }
+.door {
+  --x: 0; --y: 0;
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;
+  height: clamp(470px, 100svh - 300px, 620px); padding: 40px 24px 0; border-radius: 36px; background: var(--panel); color: var(--ink); text-decoration: none;
+  transition: scale .5s var(--bouncy);
+}
+.door:active { scale: .98; }
+.door:focus-visible { outline-offset: 4px; }
+.door h2 { font-size: clamp(2.4rem, 1.7rem + 2.4vw, 3.600rem); font-weight: 750; letter-spacing: -.04em; }
+.door p { font-size: 1.12rem; margin-top: 6px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; margin-top: 18px; border-radius: 99px; background: var(--deep); color: #FFFFFF; font-weight: 600; }
+.door.apps { --panel: light-dark(#E4E7F7, #171A2B); --ink: light-dark(#1A1D38, #E9EBFA); --deep: light-dark(#4750B8, #535CC8); }
+.door.maps { --panel: light-dark(#DDEFE4, #11231C); --ink: light-dark(#10291F, #DFF2E8); --deep: light-dark(#1F6F52, #23795A); }
+
+/* The six apps, like a hand of cards that opens. */
+.icons { position: absolute; z-index: -1; left: 50%; bottom: 0; width: 460px; height: calc(250 * var(--u)); margin-left: -230px; pointer-events: none; --u: 1px; }
+@container (max-width: 440px) { .icons { --u: .82px; } }
+.icons img {
+  position: absolute; left: calc(50% + var(--l) * var(--u)); top: calc(var(--t) * var(--u)); width: calc(112 * var(--u)); height: auto; margin-left: calc(-56 * var(--u)); border-radius: 22.5%;
+  box-shadow: 0 0 0 .5px rgb(0 0 0 / .14), 0 10px 26px rgb(20 23 60 / .2);
+  transform: translate(calc(var(--x) * var(--d) * 1px), calc(var(--y) * var(--d) * .7px)) rotate(calc(var(--r) * 1deg));
+}
+.icons img:nth-child(1) { --l: -138; --t: 34; --r: -7; --d: 7; }
+.icons img:nth-child(2) { --l: 0; --t: 10; --r: 2; --d: 11; }
+.icons img:nth-child(3) { --l: 138; --t: 34; --r: 7; --d: 8; }
+.icons img:nth-child(4) { --l: -142; --t: 168; --r: 5; --d: 13; }
+.icons img:nth-child(5) { --l: 0; --t: 142; --r: -3; --d: 16; }
+.icons img:nth-child(6) { --l: 142; --t: 168; --r: -5; --d: 12; }
+
+/* A map, taken apart into its layers. */
+.map { position: absolute; z-index: -1; left: 50%; bottom: -74px; width: 300px; height: 300px; margin-left: -150px; perspective: 1400px; pointer-events: none; }
+.stack { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(57deg - var(--y) * 5deg)) rotateZ(calc(45deg - var(--x) * 7deg)); }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 44px; transform: translateZ(calc(var(--high) * var(--apart, 1) * 1px)); }
+.layer svg { width: 100%; height: 100%; border-radius: inherit; }
+.land { --high: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 34px 34px 60px rgb(10 50 34 / .28); }
+.streets { --high: 62; }
+.places { --high: 124; }
+.land .ground { fill: light-dark(#BFE0C6, #1F4433); } .land .park { fill: light-dark(#9BCFA6, #2A5A43); } .land .water { fill: light-dark(#86BFE3, #27597B); }
+.land .line { fill: none; stroke: light-dark(#8FC29B, #336850); stroke-width: 2.4; }
+.streets .sheet { fill: light-dark(rgb(255 255 255 / .5), rgb(255 255 255 / .09)); }
+.streets .road { fill: none; stroke: light-dark(#FFFFFF, #7E968B); stroke-width: 11; stroke-linecap: round; }
+.streets .lane { fill: none; stroke: light-dark(#FFFFFF, #7E968B); stroke-width: 6; stroke-linecap: round; }
+.streets .route { fill: none; stroke: light-dark(#1F6FEB, #5AA2FF); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.places .sheet { fill: light-dark(rgb(255 255 255 / .34), rgb(255 255 255 / .07)); stroke: light-dark(rgb(255 255 255 / .8), rgb(255 255 255 / .2)); stroke-width: 2; }
+.places .zone { fill: light-dark(rgb(240 138 36 / .4), rgb(255 170 80 / .34)); stroke: light-dark(#C96A12, #FFB468); stroke-width: 3; stroke-linejoin: round; }
+.places .dot { fill: light-dark(#B4400E, #FFB468); }
+/* The pin stands up on the top layer. */
+.pin { position: absolute; left: 66%; top: 27%; width: 54px; height: 70px; margin: -70px 0 0 -27px; transform-origin: 50% 100%; transform: translateZ(calc(124px * var(--apart, 1))) rotateZ(-45deg) rotateX(-57deg); }
+.pin svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 6px rgb(0 0 0 / .22)); }
+.pin .body { fill: light-dark(#D9331F, #FF6A55); } .pin .eye { fill: #FFFFFF; }
+
+/* ---- Who ---- */
+
+.who { padding: clamp(90px, 15vw, 190px) 0 clamp(50px, 8vw, 110px); max-width: 900px; margin: 0 auto; text-align: center; }
+.who > p { font-size: clamp(1.7rem, 1.1rem + 2.700vw, 3.200rem); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 38px; }
+.links a { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 99px; background: var(--card); font-weight: 600; text-decoration: none; box-shadow: 0 0 0 .5px var(--line); transition: scale .5s var(--bouncy), background .2s; }
+.links a:active { scale: .95; }
+.links .i { width: 15px; height: 15px; stroke-width: 2.4; opacity: .6; }
+@media (hover: hover) { .links a:hover { background: light-dark(#FFFFFF, #26292D); scale: 1.03; } }
+
+/* ---- The page about this site, and "Page not found" ---- */
+
+.text { max-width: 720px; margin: 0 auto; }
+.text h1 { font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.2rem); font-weight: 750; letter-spacing: -.03em; padding-top: 12px; }
+.text h2 { font-size: 1.4rem; font-weight: 700; margin: 42px 0 10px; }
+.text p { margin-top: 12px; }
+.text .when { color: var(--text-2); }
+.lost { text-align: center; padding-top: 12vh; }
+.lost h1 { font-size: clamp(2.4rem, 1.7rem + 3vw, 4rem); }
+.lost p { color: var(--text-2); font-size: 1.2rem; }
+
+/* ---- The bottom, as on apple.com: a hairline and one quiet row ---- */
+
+footer { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto; padding: 0 var(--side) max(34px, env(safe-area-inset-bottom)); color: var(--text-2); font-size: .76rem; line-height: 1.45; }
+footer .line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; padding-top: 8px; border-top: 1px solid var(--line); }
+footer nav { display: flex; flex-wrap: wrap; }
+footer nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; text-decoration: none; }
+footer nav a:last-child { padding-right: 0; }
+footer nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; height: 1.1em; translate: 0 -50%; border-left: 1px solid var(--line); }
+footer a:hover { color: var(--text); text-decoration: underline; }
+footer a[aria-current] { color: var(--text); }
+@media (max-width: 639px) {
+  footer .line { flex-direction: column-reverse; text-align: center; padding: 12px 0 8px; }
+  footer nav a:last-child { padding-right: 12px; }
+}
+/* On a phone the title goes to the left, where the theme buttons leave room for it. */
+@media (max-width: 759px) {
+  .bar-title { left: calc(var(--side) + 4px); translate: 0 8px; }
+  .js .scrolled .bar-title { translate: 0; }
+  .back ~ .bar-title { left: calc(var(--side) + 60px); }
+  .back { width: 46px; padding: 0; justify-content: center; }
+  .back span { display: none; }
+  .back .i { translate: -1px; }
+  .door { height: 460px; padding-top: 34px; }
+}
+
+/* ---- Motion: only for people who didn't turn it off ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: .57s; animation-timing-function: var(--smooth); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+  .theme { view-transition-name: theme; }
+  html { scroll-behavior: smooth; }
+
+  /* First the name, then the two doors, then what's on them. */
+  .js .large-title { animation: lands .8s var(--smooth) backwards; }
+  .js .doors > li { animation: lands .95s .06s var(--bouncy) backwards; }
+  .js .doors > li:nth-child(2) { animation-delay: .14s; }
+  .js .icons img { animation: deal .9s var(--bouncy) backwards; animation-delay: calc(.4s + .06s * var(--n, 0)); transition: transform .8s var(--smooth); }
+  .icons img:nth-child(2) { --n: 1; } .icons img:nth-child(3) { --n: 2; } .icons img:nth-child(4) { --n: 3; } .icons img:nth-child(5) { --n: 4; } .icons img:nth-child(6) { --n: 5; }
+  .js .layer { animation: parts 1.1s .55s var(--bouncy) backwards; transition: transform .8s var(--bouncy); }
+  .js .stack { transition: transform .8s var(--smooth); }
+  .js .route { animation: drives 1.500s 1.200s cubic-bezier(.45, 0, .15, 1) backwards; }
+  .js .pin { animation: drops .8s 2.100s var(--bouncy) backwards; transition: transform .8s var(--bouncy); }
+
+  @media (hover: hover) {
+    /* Pointing at a door opens it a little further. */
+    .door:hover { --apart: 1.18; }
+    .door .button { transition: scale .5s var(--bouncy); }
+    .door:hover .button { scale: 1.05; }
+    .icons img { translate: 0 0; }
+    .js .door:hover .icons img { scale: 1.06; }
+    .js .icons img { transition: transform .8s var(--smooth), scale .7s var(--bouncy); }
+  }
+
+  /* The sentence lights up as you scroll through it. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-contrast: no-preference) {
+      .who > p {
+        background: linear-gradient(var(--text) 0 50%, color-mix(in srgb, var(--text) 22%, var(--page)) 58%) 0 var(--lit, 0%) / 100% 240%; -webkit-background-clip: text; background-clip: text; color: transparent;
+        animation: lights linear both; animation-timeline: view(); animation-range: entry 60% cover 46%;
+      }
+    }
+    .links { animation: rises linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+
+  .theming * { view-transition-name: none !important; }
+  .theming::view-transition-old(root), .theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+}
+@keyframes lands { from { transform: translateY(70px) scale(.93); opacity: 0; } 35% { opacity: 1; } }
+@keyframes deal { from { transform: translate(calc(var(--l) * -1px), 190px) rotate(0) scale(.5); opacity: 0; } 30% { opacity: 1; } }
+@keyframes parts { from { transform: translateZ(0); } }
+@keyframes drives { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes drops { from { transform: translateZ(330px) rotateZ(-45deg) rotateX(-57deg); opacity: 0; } 25% { opacity: 1; } }
+@keyframes lights { from { background-position: 0 100%; } to { background-position: 0 0; } }
+@keyframes rises { from { translate: 0 40px; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+/* Windows' high contrast: the doors need an edge, and the drawings are only decoration. */
+@media (forced-colors: active) { .door, .links a, .glass { border: 1px solid; } .segmented label:has(:checked) { outline: 2px solid Highlight; } }
+
+@media print { .bar, .skip { display: none; } main { padding-top: 0; } }
