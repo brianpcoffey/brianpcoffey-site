@@ -31,4 +31,4 @@ GitHub Pages can't receive form posts, so programs that used the API need the ne
 
 - The page about the site promises: no cookies, analytics, ads or forms, and nothing loaded from another company. `build.py` stops when a page loads something from elsewhere, a link leads nowhere, or a picture has no alt text.
 - `YEAR` in `build.py` is the year of the copyright line.
-- `gis.brianpcoffey.com` has to work before this site goes online on `brianpcoffey.com`, because the old links lead there.
+- `docs/CNAME` holds the domain. GitHub Pages renews the certificate by itself, and *Enforce HTTPS* is on in the repository's settings.
