@@ -15,7 +15,8 @@ builds the site into `docs/` and shows it on http://localhost:8124. `docs/` is w
 | Texts, links, and the drawing of the map | `build.py` |
 | Look and motion | `assets/site.css` |
 | Light and dark, and drawings that follow the pointer | `assets/site.js`, `assets/theme.js` |
-| App icons, copied from the apps site | `assets/icons/`, listed in `ICONS` in `build.py` |
+| App icons, small copies from the apps site | `assets/icons/`, listed in `ICONS` in `build.py` |
+| The icon in browser tabs | `assets/icon.svg` and `favicon.ico` |
 | The picture shown when someone shares the page, and the icon for a Home Screen | `assets/preview.png` and `touch-icon.png`, made by `swift tools/pictures.swift` |
 
 Colors, springs and glass are the same as on the apps site.

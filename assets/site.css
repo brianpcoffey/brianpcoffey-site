@@ -197,7 +197,7 @@ footer a[aria-current] { color: var(--text); }
   html { scroll-behavior: smooth; }
 
   /* First the name, then the two doors, then what's on them. */
-  .js .large-title { animation: lands .8s var(--smooth) backwards; }
+  .js .large-title { animation: settles .8s var(--smooth) backwards; }
   .js .doors > li { animation: lands .95s .06s var(--bouncy) backwards; }
   .js .doors > li:nth-child(2) { animation-delay: .14s; }
   .js .icons img { animation: deal .9s var(--bouncy) backwards; animation-delay: calc(.4s + .06s * var(--n, 0)); transition: transform .8s var(--smooth); }
@@ -231,6 +231,7 @@ footer a[aria-current] { color: var(--text); }
   .theming * { view-transition-name: none !important; }
   .theming::view-transition-old(root), .theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 }
+@keyframes settles { from { transform: translateY(40px) scale(.96); } }  /* The title is readable from the first moment, so it doesn't fade. */
 @keyframes lands { from { transform: translateY(70px) scale(.93); opacity: 0; } 35% { opacity: 1; } }
 @keyframes deal { from { transform: translate(calc(var(--l) * -1px), 190px) rotate(0) scale(.5); opacity: 0; } 30% { opacity: 1; } }
 @keyframes parts { from { transform: translateZ(0); } }

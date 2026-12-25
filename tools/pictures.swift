@@ -29,10 +29,8 @@ try picture(1200, 630, to: "assets/preview.png") { size in
     write("Apps and maps.", size: 48, weight: .regular, gray: 0.35, kern: -0.5, center: 600, y: 190)
 }
 
-// iOS rounds the corners by itself.
+// The same icon with square corners: iOS rounds them by itself.
+let square = try String(contentsOf: root.appending(path: "assets/icon.svg"), encoding: .utf8).replacingOccurrences(of: #" rx="14.4""#, with: "")
 try picture(180, 180, to: "assets/touch-icon.png") { size in
-    NSColor(red: 0x2A / 255, green: 0x2E / 255, blue: 0x33 / 255, alpha: 1).setFill()
-    NSRect(origin: .zero, size: size).fill()
-    let icon = NSImage(contentsOf: root.appending(path: "assets/icon.svg"))!
-    icon.draw(in: NSRect(origin: .zero, size: size))
+    NSImage(data: Data(square.utf8))!.draw(in: NSRect(origin: .zero, size: size))
 }

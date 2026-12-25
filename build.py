@@ -28,7 +28,9 @@ REPOSITORY = "https://github.com/brianpcoffey/brianpcoffey-site"
 YEAR = 2026  # of the copyright line
 esc = html.escape
 
-# The apps on the first door. Their icons are copies from the apps site. Add one here and in assets/icons/ when it's released.
+# The apps on the first door. Their icons are small copies from the apps site. Add one here and in assets/icons/ when it's released:
+# sips -Z 256 -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" icon.png --out small.png, then
+# sips -s format avif -s formatOptions 60 small.png --out assets/icons/<name>.avif
 ICONS = ["waterline", "halfmoon", "sandstep", "lilac", "cozymeadowfarms", "tallybird"]
 
 # The GIS portfolio lived on this address until the end of 2026. Links to its pages go on to the same page there.
@@ -67,7 +69,7 @@ MAP = """<div class="map" aria-hidden="true"><div class="stack">
 
 
 def home():
-    icons = "".join(f'<img src="assets/icons/{slug}.png" alt="" width="256" height="256">' for slug in ICONS)
+    icons = "".join(f'<img src="assets/icons/{slug}.avif" alt="" width="256" height="256">' for slug in ICONS)
     person = {"@context": "https://schema.org", "@type": "Person", "name": NAME, "url": SITE + "/",
               "sameAs": ["https://github.com/brianpcoffey", "https://linkedin.com/in/brianpatrickcoffey"]}
     body = f"""<div class="large-title"><h1>{NAME}</h1><p>I make apps and maps.</p></div>
@@ -116,7 +118,7 @@ def head(root, title, description, address, extra=""):
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F4F6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0E">
 {f'<link rel="canonical" href="{address}">' if address else ''}
-<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}assets/touch-icon.png">
+<link rel="icon" href="{root}favicon.ico?v={versions['favicon.ico']}" sizes="32x32"><link rel="icon" href="{root}assets/icon.svg?v={versions['icon.svg']}" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}assets/touch-icon.png?v={versions['touch-icon.png']}">
 <link rel="stylesheet" href="{root}assets/site.css?v={versions['site.css']}">
 <script src="{root}assets/theme.js?v={versions['theme.js']}"></script>
 {extra}
@@ -236,6 +238,7 @@ if OUT.exists():
     shutil.rmtree(OUT)
 shutil.copytree(ROOT / "assets", OUT / "assets", ignore=shutil.ignore_patterns(".*"))
 versions = {file.name: hashlib.sha256(file.read_bytes()).hexdigest()[:8] for file in (OUT / "assets").iterdir() if file.is_file()}
+shutil.move(OUT / "assets" / "favicon.ico", OUT / "favicon.ico")  # Where browsers and search engines look by themselves.
 
 home()
 website()
