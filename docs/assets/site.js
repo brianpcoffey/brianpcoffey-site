@@ -31,6 +31,7 @@ function revealTheme(input) {
   const turn = ++reveals;
   root.classList.add('theming');
   const transition = document.startViewTransition(() => applyTheme(input.value));
+  pressThrough(transition);
   transition.ready.then(() => root.animate(
     { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
     { duration: 620, easing: 'cubic-bezier(.35, 0, .15, 1)', pseudoElement: '::view-transition-new(root)' }
