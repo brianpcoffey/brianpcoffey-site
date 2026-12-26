@@ -134,7 +134,7 @@ def write(path, text):
 def page(path, title, description, body, extra="", file=None):
     root = "../" * len(Path(path).parts) if file is None else "/"
     address = f"{SITE}/{path + '/' if path else ''}"
-    back = f'<a class="back glass" href="{root}">{icon("back")}<span>{NAME}</span></a>' if path or file else ""
+    back = f'<a class="back glass" href="{root}" aria-label="{NAME}">{icon("back")}<span>{NAME}</span></a>' if path or file else ""
     options = "".join(
         f'<label title="{text}"><input type="radio" name="theme" value="{value}" autocomplete="off"{" checked" if value == "auto" else ""}>{icon(value)}<span class="hidden">{text}</span></label>'
         for value, text in (("auto", "Same as your device"), ("light", "Light"), ("dark", "Dark")))
